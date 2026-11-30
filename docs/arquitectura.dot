@@ -1,7 +1,7 @@
 // Diagrama de arquitectura. Generar PNG:  dot -Tpng -Gdpi=160 docs/arquitectura.dot -o docs/arquitectura.png
 digraph arquitectura {
   graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55,
-         label="Proyecto DP-750 · Ventas y pedidos · Azure Databricks (Free Edition, cómputo serverless)", labelloc=t];
+         label="Proyecto DP-750 · Ventas y pedidos · Azure Databricks (cómputo serverless)", labelloc=t];
   node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#5b6770", fillcolor="#ffffff"];
   edge  [fontname="DejaVu Sans", fontsize=9, color="#5b6770"];
 

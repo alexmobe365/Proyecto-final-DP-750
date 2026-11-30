@@ -5,8 +5,8 @@
 # MAGIC Crea toda la estructura del proyecto. Se ejecuta **una sola vez** (es idempotente: reejecutarlo no rompe nada).
 # MAGIC
 # MAGIC **Cómputo elegido: serverless.**
-# MAGIC Databricks Free Edition solo ofrece cómputo serverless, pero además es la opción adecuada para este caso:
-# MAGIC volúmenes pequeños, ejecuciones cortas y esporádicas, sin tiempo de arranque de clúster y sin coste en reposo.
+# MAGIC Es la opción adecuada para este caso: volúmenes pequeños y ejecuciones cortas y esporádicas.
+# MAGIC Arranca en segundos, se paga solo mientras se usa y no hay que dimensionar ni apagar clústeres.
 # MAGIC Con un clúster clásico pagaríamos por máquinas encendidas para procesar unos pocos miles de filas.
 # MAGIC
 # MAGIC **Organización:**
@@ -22,7 +22,7 @@
 # MAGIC vistas con prefijo `vw_` · columnas técnicas con prefijo `_` (`_lote`, `_fichero`, `_fecha_ingesta`).
 # MAGIC
 # MAGIC **Tablas administradas (managed):** todas las tablas son *managed*. Unity Catalog gestiona su almacenamiento y ciclo
-# MAGIC de vida, y Free Edition no permite ubicaciones de almacenamiento propias, así que las tablas externas no aportan nada aquí.
+# MAGIC de vida. Las tablas externas tienen sentido cuando otros sistemas leen o escriben los mismos ficheros, y aquí no es el caso.
 # MAGIC Los ficheros de entrada se guardan en un **volumen administrado** (`bronze.landing`), gobernado igual que las tablas.
 
 # COMMAND ----------

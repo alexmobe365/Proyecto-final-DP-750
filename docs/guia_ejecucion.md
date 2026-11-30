@@ -4,7 +4,7 @@ Tiempo aproximado: 30–40 minutos la primera vez.
 
 ## 0. Requisitos
 
-- Cuenta de **Databricks Free Edition** (o trial de Azure Databricks).
+- Workspace de **Azure Databricks** (el proyecto se ha desarrollado en una trial de 14 días) con Unity Catalog y cómputo serverless.
 - El repositorio subido a **GitHub**. Lo más sencillo es un repositorio **público**: no contiene secretos ni datos personales reales.
 
 ## 1. Traer el repositorio a Databricks (Git folder)

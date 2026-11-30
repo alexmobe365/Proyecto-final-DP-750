@@ -43,12 +43,15 @@ está trazado en `calidad.rechazos`, y los importes de gold cuadran exactamente 
 4. **Gold** (`03_gold_data_marts`): tres data marts y una vista de KPIs recalculados desde silver.
 5. **Validación** (`04_validacion`): pruebas automáticas y comparación antes/después con *time travel*.
 
-**Cómputo:** serverless. Es el único disponible en Free Edition y además el adecuado para este caso: volúmenes pequeños,
-ejecuciones cortas, sin tiempo de arranque y sin coste en reposo.
+**Entorno:** workspace de Azure Databricks (trial de 14 días).
+
+**Cómputo:** serverless. Es el adecuado para este caso: volúmenes pequeños y ejecuciones cortas y esporádicas.
+Arranca en segundos, se paga solo mientras se usa y no hay que dimensionar ni apagar clústeres. Un clúster clásico
+cobraría por máquinas encendidas para procesar unos pocos miles de filas.
 
 ## 3. Tecnologías
 
-Azure Databricks (Free Edition) · Unity Catalog · Delta Lake · PySpark · Spark SQL · Python · pytest · Git / GitHub
+Azure Databricks · Unity Catalog · Delta Lake · PySpark · Spark SQL · Python · pytest · Git / GitHub
 
 ## 4. Instalación y configuración
 
@@ -120,8 +123,8 @@ integridad referencial (cliente y producto existentes). Como segunda línea de d
 **restricciones `CHECK`** de Delta.
 
 **Convenciones de nombres:** snake_case en español · `_raw` en bronze · `dm_` para data marts · `vw_` para vistas ·
-prefijo `_` para columnas técnicas. Todas las tablas son *managed*: Unity Catalog gestiona su almacenamiento, y Free Edition
-no permite ubicaciones externas.
+prefijo `_` para columnas técnicas. Todas las tablas son *managed*: Unity Catalog gestiona su almacenamiento y su ciclo de vida.
+Las tablas externas tienen sentido cuando otros sistemas leen o escriben los mismos ficheros, y aquí no es el caso.
 
 ## 6. Ejemplos de ejecución
 
@@ -169,7 +172,10 @@ Capturas de las ejecuciones: carpeta [docs/capturas](docs/capturas).
 - El modo ANSI de serverless hace fallar un `CAST` con valores inválidos → se usa `try_cast`, que los convierte en NULL
   para que los detecte la regla correspondiente.
 - Un JSON truncado detendría la lectura → modo `PERMISSIVE` con columna `_corrupt_record`.
-- Free Edition solo ofrece cómputo serverless y no permite almacenamiento externo → tablas y volumen *managed*.
+- El metastore del workspace no tenía almacenamiento raíz y `CREATE CATALOG` fallaba
+  (`UC_METASTORE_STORAGE_ROOT_URL_NOT_FOUND`) → el catálogo se crea con una *managed location* que se pasa
+  por widget (no se escribe en el código, porque la ruta es propia de cada workspace), y el notebook omite
+  la creación si el catálogo ya existe.
 
 **Mejoras posibles:** orquestar los notebooks con un Lakeflow Job y alertas (bloque F), permisos por grupos y máscaras de
 columna para el email (bloque B), ingesta automática con Auto Loader y un join *point-in-time* con la dimensión SCD2 de clientes.
