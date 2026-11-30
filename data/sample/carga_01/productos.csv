@@ -1,0 +1,26 @@
+producto_id,nombre,categoria,precio_lista,activo
+P001,Auriculares Bluetooth,Electrónica,59.90,true
+P002,Smartwatch Deportivo,  electrónica,149.00,true
+P003,Altavoz Portátil,Electrónica,79.50,true
+P004,Tablet 10 Pulgadas,Electrónica,239.00,true
+P005,Cargador Rápido USB-C,Electrónica,24.99,1
+P006,Cafetera Express,Hogar,129.00,true
+P007,Juego de Sartenes,Hogar,69.90,true
+P008,Lámpara de Escritorio,Hogar,34.50,true
+P009,Aspiradora Sin Cable,Hogar,189.00,Sí
+P010,Set de Toallas,Hogar,29.95,true
+P011,Esterilla de Yoga,DEPORTE ,22.00,true
+P012,Mancuernas 10 kg,Deporte,45.00,true
+P013,Bicicleta Estática,Deporte,-15.00,true
+P014,Zapatillas Running,Deporte,89.99,true
+P015,Mochila Trekking,Deporte,64.00,true
+P016,Chaqueta Impermeable,Moda,99.00,true
+P017,Vaqueros Slim,Moda,49.95,true
+P018,Camiseta Algodón,Moda,14.99,true
+P019,Bufanda de Lana,Moda,19.90,true
+P020,Gafas de Sol,Moda,75.00,true
+P021,Novela Histórica,Libros,18.50,false
+P022,Guía de Viajes,Libros,24.00,true
+P023,Libro de Cocina,Libros,29.90,true
+P024,Cómic Edición Especial,Libros,34.95,true
+P025,Atlas Ilustrado,Libros,39.00,true

@@ -1,0 +1,52 @@
+// Diagrama de arquitectura. Generar PNG:  dot -Tpng -Gdpi=160 docs/arquitectura.dot -o docs/arquitectura.png
+digraph arquitectura {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55,
+         label="Proyecto DP-750 · Ventas y pedidos · Azure Databricks (Free Edition, cómputo serverless)", labelloc=t];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#5b6770", fillcolor="#ffffff"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#5b6770"];
+
+  subgraph cluster_origen {
+    label="Origen"; style="rounded,dashed"; color="#8a959e"; fontsize=11;
+    repo  [label="GitHub (Git folder)\nnotebooks · src · tests · config\n→ código ejecutado en Databricks", fillcolor="#eef1f4"];
+    datos [label="Datos sintéticos\ncarga_01 · carga_02\nclientes.csv · productos.csv\npedidos.json", fillcolor="#eef1f4"];
+  }
+
+  subgraph cluster_uc {
+    label="Unity Catalog · catálogo dp750_ventas"; style="rounded"; color="#1f6fb2"; penwidth=1.6; fontsize=12; fontcolor="#1f6fb2";
+
+    subgraph cluster_bronze {
+      label="bronze"; style="rounded,filled"; fillcolor="#f6e7d8"; color="#c98a4b"; fontsize=12;
+      volumen [label="Volumen landing\n/<lote>/ficheros", shape=folder, fillcolor="#fff7ef"];
+      braw    [label="clientes_raw\nproductos_raw\npedidos_raw\n(texto, + _lote, _fichero)", fillcolor="#fff7ef"];
+    }
+
+    subgraph cluster_silver {
+      label="silver"; style="rounded,filled"; fillcolor="#e6ebef"; color="#7d8b96"; fontsize=12;
+      proceso [label="Normalizar y tipar (try_cast)\nDeduplicar por clave\nReglas de calidad", shape=box, style="rounded,filled,dashed", fillcolor="#ffffff"];
+      stabs   [label="clientes (SCD2)\nproductos (SCD1)\npedidos · lineas_pedido\n(MERGE INTO incremental)", fillcolor="#ffffff"];
+    }
+
+    subgraph cluster_calidad {
+      label="calidad"; style="rounded,filled"; fillcolor="#f8e1e1"; color="#c0504d"; fontsize=12;
+      rech [label="rechazos\nmetricas_calidad", fillcolor="#ffffff"];
+    }
+
+    subgraph cluster_gold {
+      label="gold"; style="rounded,filled"; fillcolor="#fbf1cf"; color="#c9a227"; fontsize=12;
+      dms [label="dm_ventas_mensuales\ndm_clientes\ndm_productos\nvw_kpis_generales", fillcolor="#ffffff"];
+    }
+  }
+
+  consumo [label="Consultas SQL\ninformes / dashboards", fillcolor="#e3f1e3", color="#4a8a4a"];
+  valid   [label="04_validacion\npruebas automáticas\ntime travel antes/después", fillcolor="#e3f1e3", color="#4a8a4a"];
+
+  datos   -> volumen [label="01 · llegada"];
+  volumen -> braw    [label="01 · lectura con\nesquema explícito"];
+  braw    -> proceso [label="02"];
+  proceso -> stabs   [label="válidos"];
+  proceso -> rech    [label="inválidos /\nduplicados", color="#c0504d", fontcolor="#c0504d"];
+  stabs   -> dms     [label="03 · agregados"];
+  dms     -> consumo;
+  stabs   -> valid   [style=dashed];
+  rech    -> valid   [style=dashed];
+}

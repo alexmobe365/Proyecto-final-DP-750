@@ -1,0 +1,8 @@
+producto_id,nombre,categoria,precio_lista,activo
+P003,Altavoz Portátil,Electrónica,84.90,true
+P008,Lámpara de Escritorio,Hogar,29.99,true
+P017,Vaqueros Slim,Moda,44.95,true
+P026,Robot de Cocina,Hogar,279.00,true
+P027,Raqueta de Pádel,Deporte,119.00,true
+P013,Bicicleta Estática,Deporte,349.00,true
+P001,Auriculares Bluetooth,Electrónica,59.90,true

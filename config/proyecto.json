@@ -1,0 +1,19 @@
+{
+  "catalogo": "dp750_ventas",
+  "esquemas": {
+    "bronze": "bronze",
+    "silver": "silver",
+    "gold": "gold",
+    "calidad": "calidad"
+  },
+  "volumen_landing": "landing",
+  "ficheros": {
+    "clientes": "clientes.csv",
+    "productos": "productos.csv",
+    "pedidos": "pedidos.json"
+  },
+  "lotes": {
+    "carga_01": { "fecha_carga": "2026-10-01", "descripcion": "Carga inicial (pedidos de enero a septiembre de 2026)" },
+    "carga_02": { "fecha_carga": "2026-11-15", "descripcion": "Segunda carga incremental (altas, cambios y pedidos de octubre-noviembre)" }
+  }
+}

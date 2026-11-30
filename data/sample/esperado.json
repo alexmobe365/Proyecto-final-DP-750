@@ -1,0 +1,86 @@
+{
+  "carga_01": {
+    "clientes": {
+      "leidos": 63,
+      "duplicados": 2,
+      "rechazados": 3,
+      "validos": 58,
+      "insertados": 58,
+      "actualizados": 0
+    },
+    "productos": {
+      "leidos": 25,
+      "duplicados": 0,
+      "rechazados": 1,
+      "validos": 24,
+      "insertados": 24,
+      "actualizados": 0
+    },
+    "pedidos": {
+      "leidos": 303,
+      "duplicados": 3,
+      "rechazados": 6,
+      "validos": 294,
+      "insertados": 294,
+      "actualizados": 0
+    },
+    "lineas_pedido": {
+      "leidos": 747,
+      "duplicados": 0,
+      "rechazados": 5,
+      "validos": 742,
+      "insertados": 742,
+      "actualizados": 0
+    }
+  },
+  "carga_02": {
+    "clientes": {
+      "leidos": 19,
+      "duplicados": 1,
+      "rechazados": 1,
+      "validos": 17,
+      "insertados": 14,
+      "actualizados": 5
+    },
+    "productos": {
+      "leidos": 7,
+      "duplicados": 0,
+      "rechazados": 0,
+      "validos": 7,
+      "insertados": 3,
+      "actualizados": 3
+    },
+    "pedidos": {
+      "leidos": 55,
+      "duplicados": 1,
+      "rechazados": 2,
+      "validos": 52,
+      "insertados": 41,
+      "actualizados": 6
+    },
+    "lineas_pedido": {
+      "leidos": 129,
+      "duplicados": 0,
+      "rechazados": 1,
+      "validos": 128,
+      "insertados": 100,
+      "actualizados": 0
+    }
+  },
+  "totales": {
+    "carga_01": {
+      "silver.clientes_filas": 58,
+      "silver.clientes_actuales": 58,
+      "silver.productos": 24,
+      "silver.pedidos": 294,
+      "silver.lineas_pedido": 742
+    },
+    "carga_02": {
+      "silver.clientes_filas": 72,
+      "silver.clientes_actuales": 67,
+      "silver.productos": 27,
+      "silver.pedidos": 335,
+      "silver.lineas_pedido": 842
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Solo para ejecutar las pruebas en local (en Databricks no hace falta instalar nada salvo pytest)
+pytest>=8
+# Opcional: para ejecutar también las pruebas de Spark en local
+# pyspark>=3.5

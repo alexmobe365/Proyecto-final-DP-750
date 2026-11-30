@@ -1,0 +1,64 @@
+cliente_id,nombre,email,ciudad,segmento,fecha_alta
+C0045,Adrián Torres,adrian.torres45@example.com,Madrid,Empresa,2023-10-12
+C0003,  NEREA   MARTÍN ,NEREA.MARTIN3@EXAMPLE.COM, zaragoza  ,Particular,2025-04-12
+C0036,Diego Martínez,diego.martinez36@example.com,Valencia,Particular,2024-01-02
+C0015,Adrián Torres,adrian.torres15@example.com,Bilbao,Particular,2025-05-20
+C0025,Andrea Ruiz,andrea.ruiz25@example.com,Valencia,Particular,2023-01-20
+C0037,Julia Moreno,julia.moreno37@example.com,Sevilla,Particular,2023-06-18
+C0046,  IVÁN   TORRES ,IVAN.TORRES46@EXAMPLE.COM, valencia  ,Particular,2025-06-15
+C0004,Sergio Hernández,sergio.hernandez4@example.com,Madrid,Particular,2023-12-29
+C0060,Iván López,ivan.lopez60@example.com,Bilbao,Empresa,2024-08-23
+C0026,Irene Navarro,irene.navarro26@example.com,Sevilla,Particular,2023-08-27
+C0030,Marta Ruiz,marta.ruiz30@example.com,Barcelona,VIP,2025-02-16
+C0024,Hugo Ruiz,hugo.ruiz24@example.com,Zaragoza,Particular,2024-12-21
+C0047,Diego González,diego.gonzalez47@example.com,Málaga,Empresa,2024-07-08
+C0044,Laura Romero,laura.romero44@example.com,Zaragoza,Particular,2025-04-25
+,Cliente Sin Id,sin.id@example.com,Madrid,Particular,2024-05-05
+C0059,Sofía García,sofia.garcia59@example.com,Sevilla,Particular,2025-09-25
+C0028,  JULIA   PÉREZ ,JULIA.PEREZ28@EXAMPLE.COM, madrid  ,VIP,2024-11-12
+C0056,Pablo Rodríguez,pablo.rodriguez56@example.com,Barcelona,Particular,2023-01-28
+C0002,Irene Rodríguez,irene.rodriguez2@example.com,Madrid,VIP,2023-07-28
+C0023,Julia Rodríguez,julia.rodriguez23(at)example.com,Murcia,Particular,2025-10-22
+C0015,Adrián Torres,adrian.torres15@example.com,Bilbao,Particular,2025-05-20
+C0033,Martina Hernández,martina.hernandez33@example.com,Sevilla,Particular,2025-07-27
+C0014,  RUBÉN   GONZÁLEZ ,RUBEN.GONZALEZ14@EXAMPLE.COM, murcia  ,Particular,2023-07-21
+C0043,Hugo Muñoz,hugo.munoz43@example.com,Málaga,Particular,2023-04-08
+C0031,Pablo Pérez,pablo.perez31@example.com,Valencia,Premium,2023-08-28
+C0042,  ÁLVARO   MUÑOZ ,ALVARO.MUNOZ42@EXAMPLE.COM, madrid  ,Particular,2025-12-25
+C0022,Hugo Díaz,hugo.diaz22@example.com,Sevilla,Empresa,2025-12-06
+C0035,Irene Díaz,irene.diaz35@example.com,Murcia,Particular,2024-01-02
+C0012,Andrea Martín,andrea.martin12@example.com,Bilbao,VIP,2025-07-10
+C0054,Nerea Álvarez,nerea.alvarez54@example.com,Murcia,Particular,2025-05-08
+C0009,Irene González,irene.gonzalez9@example.com,Sevilla,Empresa,2025-04-29
+C0053,Claudia García,claudia.garcia53@example.com,Valencia,Particular,2025-05-21
+C0005,Pablo González,pablo.gonzalez5@example.com,Málaga,Particular,2025-11-18
+C0018,Claudia Ruiz,claudia.ruiz18@example.com,Málaga,Particular,2024-06-18
+C0008,Hugo Pérez,hugo.perez8@example.com,Valencia,Particular,2024-10-04
+C0052,Sofía Gómez,sofia.gomez52@example.com,Madrid,Particular,2024-12-05
+C0013,Andrea Martín,andrea.martin13@example.com,Murcia,Particular,2023-07-22
+C0021,  PABLO   RODRÍGUEZ ,PABLO.RODRIGUEZ21@EXAMPLE.COM, valencia  ,Particular,2025-01-16
+C0016,Raúl Torres,raul.torres16@example.com,Málaga,Particular,2025-10-20
+C0040,Laura Díaz,laura.diaz40@example.com,Sevilla,Particular,2024-07-20
+C0034,Adrián Jiménez,adrian.jimenez34@example.com,Valencia,Particular,2023-02-13
+C0038,Julia Jiménez,julia.jimenez38@example.com,Sevilla,Particular,2024-11-04
+C0007,Adrián Navarro,adrian.navarro7@example.com,Zaragoza,Particular,2023-06-25
+C0001,Carmen Díaz,carmen.diaz1@example.com,Valencia,VIP,2025-08-11
+C0007,Adrián Navarro,adrian.navarro7@example.com,Zaragoza,Particular,2023-06-25
+C0055,Pablo Navarro,pablo.navarro55@example.com,Zaragoza,Particular,2025-05-13
+C0006,Sergio Navarro,sergio.navarro6@example.com,Murcia,Particular,2023-08-03
+C0049,Hugo Ruiz,hugo.ruiz49@example.com,Zaragoza,Particular,2023-06-02
+C0029,Pablo Álvarez,pablo.alvarez29@example.com,Madrid,Particular,2023-11-25
+C0020,Iván Hernández,ivan.hernandez20@example.com,Málaga,Particular,2025-04-12
+C0041,Pablo Torres,pablo.torres41@example.com,Murcia,Empresa,2023-11-03
+C0058,  MARTINA   SÁNCHEZ ,MARTINA.SANCHEZ58@EXAMPLE.COM, barcelona  ,Particular,2025-09-05
+C0048,Jorge Torres,jorge.torres48@example.com,Bilbao,VIP,2025-03-24
+C0039,  MARTA   TORRES ,MARTA.TORRES39@EXAMPLE.COM, madrid  ,Particular,2024-07-04
+C0017,Nerea Díaz,nerea.diaz17@example.com,Bilbao,Particular,2023-02-23
+C0050,Lucía Álvarez,lucia.alvarez50@example.com,Bilbao,Empresa,2025-07-24
+C0011,Álvaro Ruiz,alvaro.ruiz11@example.com,Murcia,Empresa,2023-05-27
+C0057,  PABLO   HERNÁNDEZ ,PABLO.HERNANDEZ57@EXAMPLE.COM, bilbao  ,Particular,2023-08-22
+C0019,Diego Díaz,diego.diaz19@example.com,Valencia,Particular,2023-12-11
+C0032,Rubén Álvarez,ruben.alvarez32@example.com,Madrid,Particular,2025-12-18
+C0051,Sofía Fernández,sofia.fernandez51@example.com,Valencia,Particular,2023-03-19
+C0010,  SOFÍA   ROMERO ,SOFIA.ROMERO10@EXAMPLE.COM, sevilla  ,Particular,2025-07-03
+C0027,  NEREA   NAVARRO ,NEREA.NAVARRO27@EXAMPLE.COM, zaragoza  ,Particular,2024-04-29

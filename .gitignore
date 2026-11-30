@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Secretos y configuración local (nunca al repositorio)
+.env
+*.env
+.databrickscfg
+secrets*.json
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Capturas en bruto (las seleccionadas van en docs/capturas/)
+capturas_tmp/

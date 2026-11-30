@@ -1,0 +1,20 @@
+cliente_id,nombre,email,ciudad,segmento,fecha_alta
+C0067,Elena Álvarez,elena.alvarez67@example.com,Valencia,Particular,2023-11-28
+C0066,Elena Fernández,elena.fernandez66@example.com,Sevilla,Particular,2024-03-04
+C0010,Sofía Romero,sofia.romero10@example.com,Bilbao,Particular,2025-07-03
+C0065,Martina Ruiz,martina.ruiz65@example.com,Murcia,VIP,2023-10-11
+C0040,Laura Díaz,laura.diaz40@empresa.example.com,Sevilla,Particular,2024-07-20
+C0068,Iván Fernández,ivan.fernandez68@example.com,Zaragoza,Particular,2024-03-10
+C0063,Rubén González,ruben.gonzalez63@example.com,Sevilla,Particular,2023-02-24
+C0003,  NEREA   MARTÍN ,NEREA.MARTIN3@EXAMPLE.COM, zaragoza  ,Particular,2025-04-12
+C0002,Irene Rodríguez,irene.rodriguez2@example.com,Valencia,VIP,2023-07-28
+C0064,Martina Gómez,martina.gomez64@example.com,Barcelona,Particular,2025-08-06
+C0001,Carmen Díaz,carmen.diaz1@example.com,Valencia,VIP,2025-08-11
+C0061,Carmen Rodríguez,carmen.rodriguez61@example.com,Sevilla,Particular,2024-02-22
+C0004,Sergio Hernández,sergio.hernandez4@example.com,Madrid,Particular,2023-12-29
+C0069,Irene Navarro,correo-sin-arroba.example.com,Zaragoza,Particular,2025-11-19
+C0023,Julia Rodríguez,julia.rodriguez23@example.com,Murcia,Particular,2025-10-22
+C0061,Carmen Rodríguez,carmen.rodriguez61@example.com,Sevilla,Particular,2024-02-22
+C0018,Claudia Ruiz,claudia.ruiz18@example.com,Málaga,Empresa,2024-06-18
+C0062,Andrea Ruiz,andrea.ruiz62@example.com,Sevilla,VIP,2023-03-24
+C0005,Pablo González,pablo.gonzalez5@example.com,Málaga,VIP,2025-11-18
