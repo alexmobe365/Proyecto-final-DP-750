@@ -157,7 +157,23 @@ SELECT lote, tabla, leidos, duplicados, rechazados, validos, insertados, actuali
 FROM dp750_ventas.calidad.metricas_calidad ORDER BY fecha_proceso;
 ```
 
-Capturas de las ejecuciones: carpeta [docs/capturas](docs/capturas).
+### Capturas de las ejecuciones
+
+**Organización en Unity Catalog:** catálogo `dp750_ventas` con sus esquemas.
+
+![Catálogo](docs/capturas/01_catalogo.png)
+
+**Carga 1 · resumen del proceso silver:** coincide exactamente con los resultados esperados.
+
+![Silver carga 1](docs/capturas/02_silver_c1.png)
+
+**Carga 1 · rechazos por regla:** cada error introducido en los datos lo detecta su regla.
+
+![Rechazos carga 1](docs/capturas/03_rechazos.png)
+
+**Gold · data mart de ventas mensuales por canal.**
+
+![Gold](docs/capturas/04_gold.png)
 
 ## 7. Conclusiones
 
