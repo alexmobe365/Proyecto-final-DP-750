@@ -52,8 +52,8 @@ Azure Databricks (Free Edition) · Unity Catalog · Delta Lake · PySpark · Spa
 
 ## 4. Instalación y configuración
 
-**Permisos necesarios:** crear catálogos (o usar el catálogo `workspace`), esquemas, tablas y volúmenes en Unity Catalog.
-En Free Edition el usuario ya los tiene.
+**Permisos necesarios:** crear catálogos, esquemas, tablas y volúmenes en Unity Catalog. Si el metastore no tiene almacenamiento raíz,
+el catálogo se crea desde Catalog Explorer o indicando una *managed location* en el widget `ubicacion_gestionada`.
 
 1. En Databricks: **Workspace → Create → Git folder** con la URL de este repositorio.
 2. Abrir `notebooks/00_setup_unity_catalog` y ejecutarlo con cómputo **serverless**. Crea el catálogo, los esquemas,

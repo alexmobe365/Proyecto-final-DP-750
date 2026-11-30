@@ -35,23 +35,37 @@ from ventas.config import Nombres, cargar_config
 
 cfg = cargar_config()
 dbutils.widgets.text("catalogo", cfg["catalogo"], "Catálogo")
+dbutils.widgets.text("ubicacion_gestionada", "", "Managed location (opcional)")
 CATALOGO = dbutils.widgets.get("catalogo")
+UBICACION = dbutils.widgets.get("ubicacion_gestionada").strip()
 n = Nombres(cfg, CATALOGO)
 print("Catálogo:", CATALOGO)
 
 # COMMAND ----------
 
-# MAGIC %md ## 1. Catálogo, esquemas y volumen
+# MAGIC %md
+# MAGIC ## 1. Catálogo, esquemas y volumen
+# MAGIC Si el metastore **no tiene almacenamiento raíz** (error `UC_METASTORE_STORAGE_ROOT_URL_NOT_FOUND...`), el catálogo
+# MAGIC necesita una ubicación gestionada. Hay dos opciones: crearlo una vez desde **Catalog Explorer** (usa el almacenamiento
+# MAGIC por defecto) o indicar en el widget `ubicacion_gestionada` una ruta `abfss://...` de una *external location* existente.
+# MAGIC La ruta es propia de cada workspace, por eso no se escribe en el código.
 
 # COMMAND ----------
 
-try:
-    spark.sql(f"CREATE CATALOG IF NOT EXISTS {CATALOGO} COMMENT 'Proyecto final DP-750: ventas y pedidos'")
-except Exception as e:
-    raise RuntimeError(
-        f"No se pudo crear el catálogo '{CATALOGO}'. Si tu workspace no permite crear catálogos, "
-        "escribe 'workspace' en el widget 'catalogo' y vuelve a ejecutar (y usa ese mismo valor en el resto de notebooks)."
-    ) from e
+existe = spark.sql(f"SHOW CATALOGS LIKE '{CATALOGO}'").count() > 0
+if existe:
+    print(f"El catálogo '{CATALOGO}' ya existe: no se crea.")
+else:
+    ubicacion_sql = f"MANAGED LOCATION '{UBICACION}'" if UBICACION else ""
+    try:
+        spark.sql(f"CREATE CATALOG {CATALOGO} {ubicacion_sql} COMMENT 'Proyecto final DP-750: ventas y pedidos'")
+        print(f"Catálogo '{CATALOGO}' creado" + (f" en {UBICACION}" if UBICACION else ""))
+    except Exception as e:
+        raise RuntimeError(
+            f"No se pudo crear el catálogo '{CATALOGO}'. Si el error es UC_METASTORE_STORAGE_ROOT_URL_NOT_FOUND, "
+            "créalo desde Catalog Explorer o rellena el widget 'ubicacion_gestionada' con una ruta abfss:// de una "
+            "external location (Catalog > External data > External locations) y vuelve a ejecutar."
+        ) from e
 
 esquemas = {
     "bronze": "Capa bronze: datos tal como llegan de los ficheros, sin limpiar, con columnas de control de carga",

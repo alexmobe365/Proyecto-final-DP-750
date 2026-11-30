@@ -29,8 +29,10 @@ En cada notebook: conecta el cómputo **Serverless** (arriba a la derecha) y pul
 | 4 | `03_gold_data_marts` | — |
 | 5 | `04_validacion` | `lote = carga_01` → **todas las pruebas en OK** |
 
-> Si el paso 1 falla al crear el catálogo, escribe `workspace` en el widget `catalogo` y usa ese mismo valor en
-> todos los notebooks (y cambia `USE CATALOG` en los ficheros de `sql/`).
+> Si el paso 1 falla con `UC_METASTORE_STORAGE_ROOT_URL_NOT_FOUND...`, el metastore no tiene almacenamiento raíz.
+> Crea el catálogo `dp750_ventas` una vez desde **Catalog Explorer → + → Create catalog**, o rellena el widget
+> `ubicacion_gestionada` con una ruta `abfss://...` de una *external location* existente, y vuelve a ejecutar.
+> El notebook detecta que el catálogo ya existe y continúa.
 
 ## 3. Ejecutar la segunda carga (`carga_02`)
 
