@@ -37,7 +37,7 @@ digraph arquitectura {
     }
   }
 
-  consumo [label="Consultas SQL\ninformes / dashboards", fillcolor="#e3f1e3", color="#4a8a4a"];
+  consumo [label="Consultas SQL\nde análisis (sql/)", fillcolor="#e3f1e3", color="#4a8a4a"];
   valid   [label="04_validacion\npruebas automáticas\ntime travel antes/después", fillcolor="#e3f1e3", color="#4a8a4a"];
 
   datos   -> volumen [label="01 · llegada"];

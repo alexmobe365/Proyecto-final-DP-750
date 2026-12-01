@@ -66,29 +66,23 @@ Ejecuta `05_ejecutar_tests`. Instala pytest y lanza las pruebas de `tests/` (deb
 
 Totales en silver tras `carga_02`: 72 filas de clientes (67 versiones actuales), 27 productos, 335 pedidos y 842 líneas.
 
-## Lista de capturas para la memoria y la presentación
+## Capturas incluidas
 
-Guárdalas en `docs/capturas/` con estos nombres. Así se pueden enlazar desde el README y el PDF.
+Están en `docs/capturas/` y se enlazan desde el README, el informe PDF y la presentación.
 
-| # | Fichero | Qué capturar |
+| Fichero | Origen | Qué muestra |
 |---|---|---|
-| 01 | `01_catalogo.png` | Catalog Explorer: árbol de `dp750_ventas` con los esquemas bronze, silver, gold y calidad |
-| 02 | `02_volumen.png` | Volumen `bronze.landing` con las carpetas `carga_01` y `carga_02` |
-| 03 | `03_metadatos.png` | Pestaña *Overview* de `silver.clientes` con los comentarios de las columnas |
-| 04 | `04_bronze_c1.png` | `01_ingesta_bronze` (carga_01): tabla "filas_fichero vs filas_bronze" |
-| 05 | `05_silver_c1.png` | `02_silver_calidad` (carga_01): resumen de la ejecución |
-| 06 | `06_rechazos_c1.png` | `02_silver_calidad` (carga_01): rechazos por regla |
-| 07 | `07_gold.png` | `03_gold_data_marts`: un data mart y la vista de KPIs |
-| 08 | `08_validacion_c1.png` | `04_validacion` (carga_01): tabla de pruebas y "N / N pruebas correctas" |
-| 09 | `09_silver_c2.png` | `02_silver_calidad` (carga_02): resumen con insertados/actualizados |
-| 10 | `10_validacion_c2.png` | `04_validacion` (carga_02): pruebas en OK |
-| 11 | `11_antes_despues.png` | `04_validacion` (carga_02): tabla filas antes/después |
-| 12 | `12_estados.png` | `04_validacion` (carga_02): pedidos que cambian de estado |
-| 13 | `13_scd2.png` | `04_validacion` (carga_02): historial SCD2 de clientes |
-| 14 | `14_productos_scd1.png` | `04_validacion` (carga_02): productos actualizados / sin cambios |
-| 15 | `15_historial_delta.png` | `DESCRIBE HISTORY silver.pedidos` |
-| 16 | `16_tests.png` | `05_ejecutar_tests`: salida de pytest |
-| 17 | `17_idempotencia.png` | (opcional) reejecución con 0 insertados / 0 actualizados |
-| 18 | `18_error_orden.png` | (opcional) error al reprocesar carga_01 fuera de orden |
-| 19 | `19_linaje.png` | (opcional) pestaña *Lineage* de `gold.dm_ventas_mensuales` en Catalog Explorer |
-| 20 | `20_github.png` | Página del repositorio en GitHub |
+| `01_catalogo.png` | Catalog Explorer | Catálogo `dp750_ventas` con sus esquemas |
+| `02_silver_c1.png` | `02_silver_calidad` (carga_01) | Resumen de la ejecución |
+| `03_rechazos.png` | `02_silver_calidad` (carga_01) | Rechazos por regla |
+| `04_gold.png` | `03_gold_data_marts` | Data mart `dm_ventas_mensuales` |
+| `05_silver_c2.png` | `02_silver_calidad` (carga_02) | Resumen con insertados y actualizados |
+| `06_antes_despues.png` | `04_validacion` (carga_02) | Filas de cada tabla antes y después (*time travel*) |
+| `07_scd2.png` | `04_validacion` (carga_02) | Historial SCD2 de los clientes que han cambiado |
+| `08_validacion.png` | `04_validacion` (carga_02) | Resultado de las pruebas y "N / N pruebas correctas" |
+| `09_estados.png` | `04_validacion` (carga_02) | Pedidos que han cambiado de estado entre cargas |
+| `10_error_orden.png` | `02_silver_calidad` (carga_01 después de carga_02) | Error controlado al reprocesar un lote antiguo |
+| `11_tests.png` | `05_ejecutar_tests` | Salida de pytest |
+
+Al hacer capturas para un repositorio público, recorta la barra de tareas, las pestañas y la URL del workspace, y
+difumina emails y nombres de otras personas (por ejemplo, catálogos de compañeros en el árbol lateral).
