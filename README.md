@@ -69,6 +69,9 @@ La configuración (catálogo, lotes, ficheros) está separada del código, en `c
 
 Guía detallada con resultados esperados y lista de capturas: [docs/guia_ejecucion.md](docs/guia_ejecucion.md).
 
+**Documentación del proyecto:** informe técnico en [docs/proyecto.pdf](docs/proyecto.pdf) y presentación en
+[presentation/dp750-project.pptx](presentation/dp750-project.pptx).
+
 **Estructura del repositorio:**
 
 ```
@@ -76,8 +79,9 @@ Guía detallada con resultados esperados y lista de capturas: [docs/guia_ejecuci
 ├── data/
 │   ├── generar_datos.py         Generador determinista de los datos sintéticos
 │   └── sample/                  carga_01/ y carga_02/ (CSV + JSON) y esperado.json
-├── docs/                        Arquitectura y guía de ejecución
+├── docs/                        Arquitectura, guía de ejecución, capturas e informe PDF
 ├── notebooks/                   00 setup · 01 bronze · 02 silver · 03 gold · 04 validación · 05 tests · 99 reset
+├── presentation/                Presentación del proyecto (PowerPoint)
 ├── sql/                         Consultas de análisis, calidad e historial
 ├── src/ventas/                  Librería reutilizable: reglas, calidad, transformaciones, configuración
 └── tests/                       Pruebas unitarias (pytest)
@@ -150,7 +154,7 @@ Resultados de las dos cargas (tabla `calidad.metricas_calidad`):
 - **Pedidos:** 41 nuevos y 6 actualizados por cambio de estado. Los 5 repetidos no se duplican ni se reescriben.
 
 **Comprobación:** `04_validacion` ejecuta más de 40 pruebas automáticas (conciliación, resultados esperados, unicidad,
-integridad, SCD2 y cuadre gold/silver) y termina con error si alguna falla. Ejemplo de consulta:
+integridad, SCD2 y cuadre gold/silver) y termina con error si alguna falla. En la carga 2 pasan las 47. Ejemplo de consulta:
 
 ```sql
 SELECT lote, tabla, leidos, duplicados, rechazados, validos, insertados, actualizados
@@ -175,23 +179,58 @@ FROM dp750_ventas.calidad.metricas_calidad ORDER BY fecha_proceso;
 
 ![Gold](docs/capturas/04_gold.png)
 
+**Carga 2 · resumen del proceso silver:** insertados y actualizados coinciden con los resultados esperados.
+
+![Silver carga 2](docs/capturas/05_silver_c2.png)
+
+**Carga 2 · antes y después:** filas de cada tabla silver antes del MERGE (*time travel*) y después.
+
+![Antes y después](docs/capturas/06_antes_despues.png)
+
+**Carga 2 · historial SCD2:** cada cliente que cambia conserva su versión anterior cerrada y una nueva versión actual.
+
+![Historial SCD2](docs/capturas/07_scd2.png)
+
+**Carga 2 · validación:** 47 de 47 pruebas correctas.
+
+![Validación carga 2](docs/capturas/08_validacion.png)
+
+**Carga 2 · pedidos que cambian de estado** entre la primera y la segunda carga.
+
+![Cambios de estado](docs/capturas/09_estados.png)
+
+**Control de errores:** reprocesar `carga_01` después de `carga_02` se detiene con un error explicativo.
+
+![Error de orden de lotes](docs/capturas/10_error_orden.png)
+
+**Pruebas unitarias:** las 15 pruebas de pytest pasan.
+
+![Pruebas unitarias](docs/capturas/11_tests.png)
+
 ## 7. Conclusiones
+
+**Resultado:** las dos cargas reproducen exactamente las métricas de `data/sample/esperado.json`. Tras la carga 2, silver
+tiene 72 filas de clientes (67 versiones actuales), 27 productos, 335 pedidos y 842 líneas; `04_validacion` termina con
+47 de 47 pruebas correctas y las 15 pruebas unitarias pasan.
 
 **Aprendizajes:**
 - Separar el dato tal como llega (bronze) del dato validado (silver) permite rechazar sin perder: todo registro descartado
   se puede revisar y reprocesar.
 - `MERGE INTO` con una huella de atributos hace la carga **idempotente**: reejecutar un lote no duplica ni reescribe nada.
-- Con SCD2 importa el **orden de los lotes**; el pipeline lo controla y se niega a reprocesar un lote antiguo.
+- Con SCD2 importa el **orden de los lotes**; el pipeline lo controla y se niega a reprocesar un lote antiguo
+  (comprobado al relanzar `carga_01` después de `carga_02`).
 - El *time travel* de Delta permite demostrar el antes y el después de una carga sin copias manuales.
 
 **Dificultades y soluciones:**
-- El modo ANSI de serverless hace fallar un `CAST` con valores inválidos → se usa `try_cast`, que los convierte en NULL
+- El metastore del workspace no tenía almacenamiento raíz y `CREATE CATALOG` fallaba
+  (`UC_METASTORE_STORAGE_ROOT_URL_NOT_FOUND`). La primera corrección escribía la ruta `abfss://` en el propio notebook;
+  después se cambió para que la *managed location* se pase por widget (la ruta es propia de cada workspace y no debe
+  estar en el repositorio), y el notebook omite la creación si el catálogo ya existe.
+
+**Decisiones técnicas para evitar fallos con datos sucios:**
+- El modo ANSI de serverless haría fallar un `CAST` con valores inválidos → se usa `try_cast`, que los convierte en NULL
   para que los detecte la regla correspondiente.
 - Un JSON truncado detendría la lectura → modo `PERMISSIVE` con columna `_corrupt_record`.
-- El metastore del workspace no tenía almacenamiento raíz y `CREATE CATALOG` fallaba
-  (`UC_METASTORE_STORAGE_ROOT_URL_NOT_FOUND`) → el catálogo se crea con una *managed location* que se pasa
-  por widget (no se escribe en el código, porque la ruta es propia de cada workspace), y el notebook omite
-  la creación si el catálogo ya existe.
 
 **Mejoras posibles:** orquestar los notebooks con un Lakeflow Job y alertas (bloque F), permisos por grupos y máscaras de
 columna para el email (bloque B), ingesta automática con Auto Loader y un join *point-in-time* con la dimensión SCD2 de clientes.
